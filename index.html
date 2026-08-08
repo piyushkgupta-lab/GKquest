@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Brain Quest — SOF IGKO Class 7 Prep</title>
+<meta name="description" content="Infinite practice and timed mock tests for the SOF IGKO (International General Knowledge Olympiad), Class 7." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --gold:#ffd23f; --amber:#ff9f1c; --blue:#35c1ff; --blue2:#1b6ef3; --purple:#7b5cff;
+    --panel:rgba(255,255,255,.06); --panel-brd:rgba(255,255,255,.14);
+    --ink:#f5f3ff; --muted:#b7b0dd; --good:#26d07c; --bad:#ff5d7a;
+    --A:#ff8a3d; --B:#35c1ff; --C:#7ed957; --D:#ff5da2;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;min-height:100%;}
+  body{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);
+    min-height:100vh;overflow-x:hidden;
+    background:
+      radial-gradient(1200px 700px at 50% -12%, #3a2b8c 0%, rgba(58,43,140,0) 60%),
+      radial-gradient(900px 600px at 85% 10%, rgba(53,193,255,.20), transparent 55%),
+      radial-gradient(900px 600px at 10% 90%, rgba(255,93,162,.16), transparent 55%),
+      linear-gradient(160deg,#160f42 0%,#100b31 45%,#080519 100%);
+    background-attachment:fixed;}
+  #bg{position:fixed;inset:0;z-index:0;pointer-events:none;}
+  #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80;}
+  .wrap{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:18px;}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 4px 18px;}
+  .logo{display:flex;align-items:center;gap:12px;}
+  .logo .mark{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:1.5rem;
+    background:linear-gradient(145deg,#ffd23f,#ff8a3d);box-shadow:0 8px 22px rgba(255,160,40,.5),inset 0 0 12px rgba(255,255,255,.4);}
+  .logo .name{font-weight:800;font-size:1.35rem;letter-spacing:.5px;background:linear-gradient(90deg,#fff,#ffe9a8);
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .logo .tag{display:block;font-size:.66rem;letter-spacing:.22em;color:var(--muted);font-weight:600;margin-top:-2px;}
+  .icon-btn{background:rgba(255,255,255,.08);border:1px solid var(--panel-brd);color:#fff;font-family:inherit;font-size:.9rem;
+    padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:600;backdrop-filter:blur(6px);transition:.15s;}
+  .icon-btn:hover{background:rgba(255,255,255,.18);transform:translateY(-1px);}
+
+  .screen{display:none;} .screen.active{display:block;animation:rise .4s cubic-bezier(.2,.7,.3,1);}
+  @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  .glass{background:var(--panel);border:1px solid var(--panel-brd);backdrop-filter:blur(14px);
+    box-shadow:0 24px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.1);}
+
+  /* START */
+  .hero{position:relative;text-align:center;padding:30px 24px 26px;border-radius:28px;overflow:hidden;}
+  .kicker{display:inline-block;font-size:.72rem;letter-spacing:.2em;font-weight:700;color:var(--gold);
+    border:1px solid rgba(255,210,63,.4);border-radius:999px;padding:6px 16px;margin-bottom:12px;}
+  .hero h1{margin:.05em 0;font-size:2.9rem;line-height:1;font-weight:800;letter-spacing:.5px;
+    background:linear-gradient(180deg,#fff 30%,#ffd76b);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 6px 26px rgba(255,190,60,.35));}
+  .hero .sub{color:var(--muted);font-size:1.02rem;max-width:600px;margin:10px auto 0;font-weight:500;}
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;text-align:left;}
+  .mode{border-radius:20px;padding:20px;border:1px solid var(--panel-brd);background:rgba(255,255,255,.05);}
+  .mode h3{margin:0 0 6px;font-size:1.15rem;display:flex;align-items:center;gap:8px;}
+  .mode p{margin:0 0 14px;color:var(--muted);font-size:.9rem;line-height:1.4;}
+  .pick-label{margin:2px 0 8px;font-weight:600;color:#e8e4ff;font-size:.86rem;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{background:rgba(255,255,255,.06);border:1px solid var(--panel-brd);color:#d9d3f7;border-radius:999px;
+    padding:7px 13px;font-weight:600;font-size:.85rem;cursor:pointer;transition:.14s;user-select:none;}
+  .chip:hover{background:rgba(255,255,255,.12);}
+  .chip.active{background:linear-gradient(135deg,rgba(123,92,255,.5),rgba(53,193,255,.4));border-color:rgba(255,255,255,.35);
+    color:#fff;box-shadow:0 6px 16px rgba(90,60,220,.4);}
+  .chip .tick{opacity:0;margin-right:3px;} .chip.active .tick{opacity:1;}
+  .note-sm{color:var(--muted);font-size:.76rem;margin-top:8px;}
+  .btn-primary{border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:1.05rem;color:#3a2400;
+    padding:13px 26px;border-radius:999px;background:linear-gradient(135deg,#ffe27a,#ffb01f 55%,#ff8a3d);
+    box-shadow:0 12px 30px rgba(255,150,30,.5);transition:transform .12s;width:100%;margin-top:6px;}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-blue{background:linear-gradient(135deg,#7db9ff,#1b6ef3);color:#fff;box-shadow:0 12px 30px rgba(27,110,243,.45);}
+  .live-note{margin-top:16px;font-size:.82rem;color:var(--muted);min-height:1.2em;}
+  .live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#5b5488;margin-right:7px;vertical-align:middle;}
+  .live-dot.on{background:var(--good);box-shadow:0 0 0 4px rgba(38,208,124,.2);}
+
+  /* QUIZ / MOCK shared */
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+  .pill{display:flex;align-items:center;gap:14px;border-radius:999px;padding:9px 16px;font-weight:700;font-size:.92rem;}
+  .pill .ok{color:#5fe0a0;} .pill .no{color:#ff9db0;}
+  .timer{font-variant-numeric:tabular-nums;font-weight:800;}
+  .timer.warn{color:#ffd23f;} .timer.crit{color:#ff5d7a;animation:blink 1s steps(2) infinite;}
+  @keyframes blink{50%{opacity:.4;}}
+  .ghost{background:transparent;border:1px solid rgba(255,159,28,.55);color:#ffbf6b;border-radius:999px;padding:9px 16px;
+    font-family:inherit;font-weight:600;cursor:pointer;transition:.12s;}
+  .ghost:hover{background:rgba(255,159,28,.14);}
+  .ghost.red{border-color:rgba(255,93,122,.6);color:#ff9db0;} .ghost.red:hover{background:rgba(255,93,122,.14);}
+
+  .qcard{border-radius:26px;padding:24px;position:relative;overflow:hidden;}
+  .qmeta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+  .qtopic{background:linear-gradient(135deg,rgba(123,92,255,.35),rgba(53,193,255,.25));border:1px solid rgba(255,255,255,.2);
+    color:#fff;font-weight:600;font-size:.8rem;padding:7px 13px;border-radius:999px;}
+  .marks{font-size:.76rem;font-weight:700;color:#ffd27a;background:rgba(255,190,40,.12);border:1px solid rgba(255,190,40,.35);
+    padding:5px 11px;border-radius:999px;}
+  .qcount{color:var(--muted);font-weight:600;font-size:.84rem;}
+  .qpanel{position:relative;border-radius:18px;padding:22px;margin:4px 0 20px;text-align:center;
+    background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);
+    box-shadow:inset 0 0 30px rgba(0,0,0,.2);}
+  .qtext{font-size:1.3rem;font-weight:600;line-height:1.34;}
+  .options{display:grid;grid-template-columns:1fr;gap:12px;}
+  .opt{display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;font-family:inherit;
+    background:rgba(255,255,255,.05);border:1.5px solid var(--panel-brd);border-radius:16px;padding:14px 16px;
+    color:#eef2ff;font-size:1.04rem;font-weight:500;min-height:58px;transition:transform .1s,background .15s,border-color .15s;}
+  .opt:hover:not(:disabled){transform:translateY(-2px);background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.3);}
+  .opt:disabled{cursor:default;}
+  .opt .let{flex:0 0 36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.3);}
+  .opt:nth-child(1) .let{background:var(--A);} .opt:nth-child(2) .let{background:var(--B);}
+  .opt:nth-child(3) .let{background:var(--C);} .opt:nth-child(4) .let{background:var(--D);}
+  .opt.sel{background:rgba(255,210,63,.14);border-color:var(--gold);}
+  .opt.correct{background:rgba(38,208,124,.16);border-color:var(--good);} .opt.correct .let{background:var(--good);}
+  .opt.wrong{background:rgba(255,93,122,.15);border-color:var(--bad);} .opt.wrong .let{background:var(--bad);}
+  .opt .mk{margin-left:auto;font-size:1.2rem;font-weight:800;}
+  .feedback{margin-top:16px;border-radius:14px;padding:12px 16px;font-weight:600;display:none;flex-direction:column;gap:4px;}
+  .feedback.show{display:flex;animation:rise .28s ease;}
+  .feedback.good{background:rgba(38,208,124,.14);border:1px solid rgba(38,208,124,.5);color:#c7ffe2;}
+  .feedback.bad{background:rgba(255,93,122,.13);border:1px solid rgba(255,93,122,.5);color:#ffd8e0;}
+  .feedback .why{font-weight:500;font-size:.9rem;opacity:.92;}
+  .navrow{margin-top:16px;display:flex;justify-content:space-between;gap:10px;}
+  .btn{border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:1rem;padding:12px 26px;border-radius:999px;transition:transform .12s;}
+  .btn:hover{transform:translateY(-2px);} .btn:disabled{opacity:.4;cursor:default;transform:none;}
+  .btn.green{color:#0a1a12;background:linear-gradient(135deg,#8bffc0,#26d07c);box-shadow:0 10px 26px rgba(38,208,124,.45);}
+  .btn.grey{color:#efeaff;background:rgba(255,255,255,.1);border:1px solid var(--panel-brd);}
+  .btn.hidden{display:none;}
+
+  /* RESULTS */
+  .results{border-radius:28px;padding:30px 24px;text-align:center;}
+  .results .emoji{font-size:3rem;}
+  .results h2{margin:.15em 0 0;font-size:1.6rem;font-weight:800;}
+  .bigscore{font-size:3rem;font-weight:800;margin:6px 0 0;letter-spacing:.5px;
+    background:linear-gradient(180deg,#fff,#ffd76b);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .pct{color:var(--muted);font-weight:600;font-size:1.05rem;}
+  .results .msg{color:#e6e2ff;max-width:520px;margin:12px auto 0;}
+  .breakdown{max-width:440px;margin:18px auto 0;display:flex;flex-direction:column;gap:8px;}
+  .brow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;
+    background:rgba(255,255,255,.05);border:1px solid var(--panel-brd);font-weight:600;}
+  .brow .bl{display:flex;align-items:center;gap:8px;} .brow .bv{font-variant-numeric:tabular-nums;color:#ffe0a0;}
+  .brow .track{flex:1;height:8px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin:0 6px;max-width:130px;}
+  .brow .fill{height:100%;background:linear-gradient(90deg,#35c1ff,#7b5cff);}
+  .reviewhead{margin:24px 0 12px;text-align:left;font-weight:700;color:#ffd7dc;font-size:1rem;display:flex;align-items:center;gap:8px;}
+  .review{display:flex;flex-direction:column;gap:12px;text-align:left;}
+  .rev{border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.05);border:1px solid var(--panel-brd);}
+  .rev .rtop{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px;}
+  .rev .rtopic{font-size:.72rem;font-weight:700;color:#cdb8ff;background:rgba(123,92,255,.2);border:1px solid rgba(123,92,255,.4);
+    padding:3px 10px;border-radius:999px;}
+  .rev .rq{font-weight:600;margin-bottom:10px;line-height:1.35;}
+  .rev .line{display:flex;align-items:flex-start;gap:8px;font-size:.95rem;margin:3px 0;}
+  .rev .yours{color:#ffb3c0;} .rev .yours .x{color:var(--bad);font-weight:800;}
+  .rev .right{color:#a7ffcf;} .rev .right .c{color:var(--good);font-weight:800;}
+  .rev .why{color:#cfe6ff;font-size:.86rem;margin-top:6px;opacity:.9;}
+  .allright{background:rgba(38,208,124,.12);border:1px solid rgba(38,208,124,.4);color:#c7ffe2;border-radius:16px;padding:16px;font-weight:600;}
+  .rrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px;}
+  .btn2{border:1px solid var(--panel-brd);background:rgba(255,255,255,.07);color:#efeaff;font-family:inherit;font-weight:700;
+    font-size:1rem;padding:12px 24px;border-radius:999px;cursor:pointer;transition:.12s;backdrop-filter:blur(6px);}
+  .btn2:hover{transform:translateY(-2px);background:rgba(255,255,255,.16);}
+  .btn2.primary{border:0;color:#3a2400;background:linear-gradient(135deg,#ffe27a,#ffb01f 55%,#ff8a3d);box-shadow:0 12px 30px rgba(255,150,30,.5);}
+  .btn2.retry{border:0;color:#0a1a12;background:linear-gradient(135deg,#8bffc0,#26d07c);box-shadow:0 12px 30px rgba(38,208,124,.4);}
+
+  .shake{animation:shake .4s ease;}
+  @keyframes shake{10%,90%{transform:translateX(-2px);}30%,50%,70%{transform:translateX(-7px);}40%,60%{transform:translateX(7px);}}
+  @media (max-width:620px){ .modes{grid-template-columns:1fr;} .hero h1{font-size:2.3rem;} .qtext{font-size:1.16rem;} .wrap{padding:14px;} .bigscore{font-size:2.5rem;} }
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo"><div class="mark">🧠</div>
+      <div><span class="name">BRAIN QUEST</span><span class="tag">SOF IGKO · CLASS 7 PREP</span></div></div>
+    <button class="icon-btn" id="soundBtn" title="Toggle sound">🔊 Sound</button>
+  </div>
+
+  <!-- START -->
+  <section id="startScreen" class="screen active">
+    <div class="glass hero">
+      <span class="kicker">SOF IGKO · INTERNATIONAL GENERAL KNOWLEDGE OLYMPIAD</span>
+      <h1>Brain Quest</h1>
+      <p class="sub">Endless practice and full timed mock tests, built to the real SOF IGKO Class 7 pattern — General Awareness, Current Affairs, Life Skills, Reasoning and Achievers-level questions.</p>
+      <div class="modes">
+        <div class="mode">
+          <h3>🎯 Practice <span style="font-size:.8rem;color:var(--muted);font-weight:600">· endless</span></h3>
+          <p>Unlimited questions with instant answers and a review of every mistake. Reasoning is auto-generated, so it never runs out.</p>
+          <div class="pick-label">Focus areas:</div>
+          <div class="chips" id="topicChips"></div>
+          <div class="note-sm">In the exam, Reasoning sits inside General Awareness.</div>
+          <button class="btn-primary" id="startPractice">▶ Start Practice</button>
+        </div>
+        <div class="mode">
+          <h3>📝 Full Mock Test</h3>
+          <p>The real thing: <b>50 questions · 60 marks · 60 minutes</b>. 30 General Awareness, 10 Current Affairs, 5 Life Skills, 5 Achievers (3 marks each). No negative marking.</p>
+          <div class="note-sm" style="margin-bottom:14px">You'll get an exam-style score with a section-wise breakdown and full review.</div>
+          <button class="btn-primary btn-blue" id="startMock">📝 Start Mock Test</button>
+        </div>
+      </div>
+      <p class="live-note" id="liveNote"><span class="live-dot" id="liveDot"></span>Loading fresh questions…</p>
+    </div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section id="practiceScreen" class="screen">
+    <div class="bar">
+      <div class="glass pill"><span><span class="ok" id="okCount">0</span> correct</span><span><span class="no" id="noCount">0</span> to review</span></div>
+      <button class="ghost" id="endBtn">🏁 End &amp; see score</button>
+    </div>
+    <div class="glass qcard" id="pCard">
+      <div class="qmeta"><span class="qtopic" id="pTopic">Topic</span><span class="qcount" id="pCount">Question 1</span></div>
+      <div class="qpanel"><div class="qtext" id="pText">…</div></div>
+      <div class="options" id="pOptions"></div>
+      <div class="feedback" id="pFeedback"></div>
+      <div class="navrow" style="justify-content:flex-end"><button class="btn green hidden" id="pNext">Next →</button></div>
+    </div>
+  </section>
+
+  <!-- MOCK -->
+  <section id="mockScreen" class="screen">
+    <div class="bar">
+      <div class="glass pill">⏱ <span class="timer" id="timer">60:00</span></div>
+      <button class="ghost red" id="submitBtn">Submit test</button>
+    </div>
+    <div class="glass qcard" id="mCard">
+      <div class="qmeta">
+        <span class="qtopic" id="mTopic">Section</span>
+        <span class="qcount"><span id="mCount">Question 1 / 50</span> <span class="marks" id="mMarks" style="margin-left:6px">1 mark</span></span>
+      </div>
+      <div class="qpanel"><div class="qtext" id="mText">…</div></div>
+      <div class="options" id="mOptions"></div>
+      <div class="navrow">
+        <button class="btn grey" id="mPrev">← Prev</button>
+        <button class="btn green" id="mNext">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="resultsScreen" class="screen">
+    <div class="glass results">
+      <div class="emoji" id="rEmoji">🎯</div>
+      <h2 id="rTitle">Complete!</h2>
+      <div class="bigscore" id="rScore">0</div>
+      <div class="pct" id="rPct"></div>
+      <p class="msg" id="rMsg"></p>
+      <div class="breakdown" id="breakdown" style="display:none"></div>
+      <div class="reviewhead" id="reviewHead">📚 Review these:</div>
+      <div class="review" id="reviewList"></div>
+      <div class="rrow">
+        <button class="btn2 retry" id="retryBtn">🔁 Retry my mistakes</button>
+        <button class="btn2 primary" id="againBtn">✨ Go again</button>
+        <button class="btn2" id="homeBtn">🏠 Home</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ================================================================
+   Brain Quest — SOF IGKO (Class 7) practice + mock tests
+   Sections: General Awareness · Current Affairs · Life Skills · Reasoning
+   - Curated, fact-checked bank (world + Indian GK, Sports, Nature, Life Skills)
+   - INFINITE auto-generated Reasoning & Aptitude questions (never repeat)
+   - Live fresh GK from Open Trivia DB (medium/hard) when online
+   - Timed 50-question mock: 30 GA + 10 CA + 5 LS + 5 Achievers(3 marks) = 60
+   ================================================================ */
+
+/* ---------- Curated bank: {question, correct, incorrect[3], theme, difficulty} ---------- */
+const THEME_SECTION = {History:"General Awareness",Geography:"General Awareness",Science:"General Awareness",
+  Art:"General Awareness",Music:"General Awareness",Sports:"General Awareness",Nature:"General Awareness",
+  "Current Affairs":"Current Affairs","Life Skills":"Life Skills"};
+
+const CURATED = [
+  /* ---- SCIENCE ---- */
+  {question:"Who is regarded as the 'Father of the Periodic Table'?",correct:"Dmitri Mendeleev",incorrect:["John Dalton","Ernest Rutherford","Niels Bohr"],theme:"Science",difficulty:"medium"},
+  {question:"What is the SI unit of electric current?",correct:"Ampere",incorrect:["Volt","Watt","Ohm"],theme:"Science",difficulty:"medium"},
+  {question:"Which gas is the most abundant in the Earth's atmosphere?",correct:"Nitrogen",incorrect:["Oxygen","Carbon dioxide","Argon"],theme:"Science",difficulty:"medium"},
+  {question:"Vitamin C is chemically known as which acid?",correct:"Ascorbic acid",incorrect:["Citric acid","Acetic acid","Folic acid"],theme:"Science",difficulty:"medium"},
+  {question:"Which planet has the most extensive ring system?",correct:"Saturn",incorrect:["Jupiter","Uranus","Neptune"],theme:"Science",difficulty:"easy"},
+  {question:"What is the chemical formula of common table salt?",correct:"NaCl",incorrect:["KCl","NaHCO₃","CaCO₃"],theme:"Science",difficulty:"medium"},
+  {question:"Which part of the human eye controls the amount of light entering it?",correct:"The iris",incorrect:["The cornea","The retina","The lens"],theme:"Science",difficulty:"medium"},
+  {question:"How many pairs of chromosomes are there in a normal human body cell?",correct:"23",incorrect:["46","24","22"],theme:"Science",difficulty:"medium"},
+  {question:"Which blood group is known as the universal donor?",correct:"O negative",incorrect:["AB positive","O positive","A negative"],theme:"Science",difficulty:"medium"},
+  {question:"India's Mars Orbiter Mission is popularly known by which name?",correct:"Mangalyaan",incorrect:["Chandrayaan","Aryabhata","Gaganyaan"],theme:"Science",difficulty:"medium"},
+  {question:"Which instrument is used to measure atmospheric pressure?",correct:"Barometer",incorrect:["Thermometer","Hygrometer","Anemometer"],theme:"Science",difficulty:"medium"},
+  {question:"Who is credited with inventing the telephone?",correct:"Alexander Graham Bell",incorrect:["Thomas Edison","Nikola Tesla","Guglielmo Marconi"],theme:"Science",difficulty:"easy"},
+  {question:"Which is the hardest naturally occurring substance?",correct:"Diamond",incorrect:["Quartz","Graphite","Corundum"],theme:"Science",difficulty:"medium"},
+  {question:"What is the chemical symbol for potassium?",correct:"K",incorrect:["P","Po","Pt"],theme:"Science",difficulty:"hard"},
+  {question:"Which is the largest bone in the human body?",correct:"The femur",incorrect:["The tibia","The humerus","The skull"],theme:"Science",difficulty:"medium"},
+  {question:"The chemical symbol 'Fe' represents which element?",correct:"Iron",incorrect:["Fluorine","Francium","Lead"],theme:"Science",difficulty:"medium"},
+  {question:"Which scientist proposed the theory of relativity?",correct:"Albert Einstein",incorrect:["Niels Bohr","Isaac Newton","Max Planck"],theme:"Science",difficulty:"easy"},
+  {question:"What type of energy is stored in a stretched bow?",correct:"Potential energy",incorrect:["Kinetic energy","Heat energy","Sound energy"],theme:"Science",difficulty:"medium"},
+  {question:"Which is the most abundant element in the Sun?",correct:"Hydrogen",incorrect:["Helium","Oxygen","Carbon"],theme:"Science",difficulty:"hard"},
+  {question:"The powerhouse of the cell is the?",correct:"Mitochondria",incorrect:["Nucleus","Ribosome","Chloroplast"],theme:"Science",difficulty:"medium"},
+
+  /* ---- GEOGRAPHY ---- */
+  {question:"Which river is known as the 'Sorrow of Bihar'?",correct:"The Kosi",incorrect:["The Damodar","The Ganga","The Son"],theme:"Geography",difficulty:"medium"},
+  {question:"Through how many Indian states does the Tropic of Cancer pass?",correct:"8",incorrect:["7","9","6"],theme:"Geography",difficulty:"hard"},
+  {question:"Which country has the longest coastline in the world?",correct:"Canada",incorrect:["Australia","Russia","Indonesia"],theme:"Geography",difficulty:"hard"},
+  {question:"Mount Everest lies on the border of Nepal and which other country?",correct:"China",incorrect:["India","Bhutan","Pakistan"],theme:"Geography",difficulty:"medium"},
+  {question:"Which strait separates Asia from North America?",correct:"The Bering Strait",incorrect:["The Strait of Gibraltar","The Palk Strait","The Strait of Malacca"],theme:"Geography",difficulty:"hard"},
+  {question:"The Radcliffe Line forms the boundary between India and which country?",correct:"Pakistan",incorrect:["China","Nepal","Myanmar"],theme:"Geography",difficulty:"medium"},
+  {question:"Which is the largest Indian state by area?",correct:"Rajasthan",incorrect:["Madhya Pradesh","Maharashtra","Uttar Pradesh"],theme:"Geography",difficulty:"medium"},
+  {question:"What is the capital city of Australia?",correct:"Canberra",incorrect:["Sydney","Melbourne","Perth"],theme:"Geography",difficulty:"medium"},
+  {question:"The Sundarbans delta is formed mainly by which two rivers?",correct:"The Ganges and the Brahmaputra",incorrect:["The Godavari and the Krishna","The Narmada and the Tapi","The Kaveri and the Tungabhadra"],theme:"Geography",difficulty:"hard"},
+  {question:"Which Indian city is popularly called the 'Pink City'?",correct:"Jaipur",incorrect:["Jodhpur","Udaipur","Jaisalmer"],theme:"Geography",difficulty:"easy"},
+  {question:"The Suez Canal connects the Mediterranean Sea to which sea?",correct:"The Red Sea",incorrect:["The Black Sea","The Caspian Sea","The Arabian Sea"],theme:"Geography",difficulty:"medium"},
+  {question:"Lake Baikal, the world's deepest lake, lies in which country?",correct:"Russia",incorrect:["Mongolia","China","Kazakhstan"],theme:"Geography",difficulty:"hard"},
+  {question:"Which is the highest mountain peak in India?",correct:"Kangchenjunga",incorrect:["Mount Everest","Nanda Devi","K2"],theme:"Geography",difficulty:"hard"},
+  {question:"Kanyakumari marks the southernmost tip of which country's mainland?",correct:"India",incorrect:["Sri Lanka","Bangladesh","Myanmar"],theme:"Geography",difficulty:"medium"},
+  {question:"Which continent is the driest and coldest on Earth?",correct:"Antarctica",incorrect:["Africa","Australia","Asia"],theme:"Geography",difficulty:"medium"},
+  {question:"Which is the longest river flowing through India?",correct:"The Ganga",incorrect:["The Godavari","The Brahmaputra","The Yamuna"],theme:"Geography",difficulty:"medium"},
+  {question:"The Palk Strait separates India from which country?",correct:"Sri Lanka",incorrect:["Maldives","Myanmar","Indonesia"],theme:"Geography",difficulty:"medium"},
+  {question:"What is the capital city of Canada?",correct:"Ottawa",incorrect:["Toronto","Vancouver","Montreal"],theme:"Geography",difficulty:"medium"},
+  {question:"Which line of latitude divides the Earth into two equal halves?",correct:"The Equator",incorrect:["The Prime Meridian","The Tropic of Cancer","The Arctic Circle"],theme:"Geography",difficulty:"easy"},
+  {question:"Which is the largest hot desert in the world?",correct:"The Sahara",incorrect:["The Gobi","The Kalahari","The Arabian"],theme:"Geography",difficulty:"easy"},
+
+  /* ---- HISTORY ---- */
+  {question:"Who is known as the 'Father of the Indian Constitution'?",correct:"B. R. Ambedkar",incorrect:["Jawaharlal Nehru","Mahatma Gandhi","Sardar Patel"],theme:"History",difficulty:"medium"},
+  {question:"In which 1757 battle did the British defeat Siraj-ud-Daulah, Nawab of Bengal?",correct:"The Battle of Plassey",incorrect:["The Battle of Buxar","The Battle of Panipat","The Battle of Haldighati"],theme:"History",difficulty:"hard"},
+  {question:"Who founded the Maurya Empire?",correct:"Chandragupta Maurya",incorrect:["Ashoka","Bindusara","Bimbisara"],theme:"History",difficulty:"medium"},
+  {question:"In which year did the Jallianwala Bagh massacre take place?",correct:"1919",incorrect:["1857","1930","1942"],theme:"History",difficulty:"medium"},
+  {question:"Who was the first Governor-General of independent India?",correct:"Lord Mountbatten",incorrect:["C. Rajagopalachari","Warren Hastings","Rajendra Prasad"],theme:"History",difficulty:"hard"},
+  {question:"The slogan 'Do or Die' was given during which movement?",correct:"The Quit India Movement",incorrect:["The Non-Cooperation Movement","The Civil Disobedience Movement","The Swadeshi Movement"],theme:"History",difficulty:"medium"},
+  {question:"Emperor Ashoka embraced Buddhism after which war?",correct:"The Kalinga War",incorrect:["The Battle of Hydaspes","The Battle of Plassey","The First Battle of Panipat"],theme:"History",difficulty:"hard"},
+  {question:"Who was the first Emperor of Rome?",correct:"Augustus",incorrect:["Julius Caesar","Nero","Constantine"],theme:"History",difficulty:"hard"},
+  {question:"In which year was the Magna Carta signed in England?",correct:"1215",incorrect:["1066","1492","1776"],theme:"History",difficulty:"hard"},
+  {question:"In which year did the First World War begin?",correct:"1914",incorrect:["1918","1939","1905"],theme:"History",difficulty:"medium"},
+  {question:"Which explorer discovered the sea route from Europe to India?",correct:"Vasco da Gama",incorrect:["Christopher Columbus","Ferdinand Magellan","Marco Polo"],theme:"History",difficulty:"medium"},
+  {question:"Who was the first woman Prime Minister of India?",correct:"Indira Gandhi",incorrect:["Sarojini Naidu","Pratibha Patil","Sonia Gandhi"],theme:"History",difficulty:"easy"},
+  {question:"The Indus Valley (Harappan) Civilization is especially famous for its?",correct:"Well-planned drainage and town planning",incorrect:["Iron weapons","Pyramids","Gold coins"],theme:"History",difficulty:"hard"},
+  {question:"Which Mughal emperor built the Taj Mahal?",correct:"Shah Jahan",incorrect:["Akbar","Aurangzeb","Babur"],theme:"History",difficulty:"easy"},
+  {question:"Who wrote India's national anthem, 'Jana Gana Mana'?",correct:"Rabindranath Tagore",incorrect:["Bankim Chandra Chatterjee","Sarojini Naidu","Muhammad Iqbal"],theme:"History",difficulty:"medium"},
+  {question:"In which year did the French Revolution begin?",correct:"1789",incorrect:["1776","1804","1815"],theme:"History",difficulty:"hard"},
+  {question:"India's first war of independence (the great revolt) took place in which year?",correct:"1857",incorrect:["1885","1919","1942"],theme:"History",difficulty:"medium"},
+  {question:"Who led the Salt March (Dandi March) in 1930?",correct:"Mahatma Gandhi",incorrect:["Jawaharlal Nehru","Subhas Chandra Bose","Bhagat Singh"],theme:"History",difficulty:"medium"},
+  {question:"Which ancient civilisation built Machu Picchu?",correct:"The Inca",incorrect:["The Aztec","The Maya","The Olmec"],theme:"History",difficulty:"hard"},
+  {question:"In which year did the Berlin Wall fall?",correct:"1989",incorrect:["1961","1991","1979"],theme:"History",difficulty:"hard"},
+
+  /* ---- ART ---- */
+  {question:"Which classical dance form originated in Tamil Nadu?",correct:"Bharatanatyam",incorrect:["Kathak","Odissi","Manipuri"],theme:"Art",difficulty:"medium"},
+  {question:"Kathakali is a classical dance-drama from which Indian state?",correct:"Kerala",incorrect:["Karnataka","Odisha","Assam"],theme:"Art",difficulty:"medium"},
+  {question:"Who painted the 'Mona Lisa'?",correct:"Leonardo da Vinci",incorrect:["Michelangelo","Raphael","Vincent van Gogh"],theme:"Art",difficulty:"easy"},
+  {question:"'The Last Supper' was painted by which artist?",correct:"Leonardo da Vinci",incorrect:["Michelangelo","Caravaggio","Titian"],theme:"Art",difficulty:"medium"},
+  {question:"Madhubani painting originated in which Indian state?",correct:"Bihar",incorrect:["Rajasthan","West Bengal","Gujarat"],theme:"Art",difficulty:"hard"},
+  {question:"Who painted the anti-war masterpiece 'Guernica'?",correct:"Pablo Picasso",incorrect:["Salvador Dalí","Diego Rivera","Joan Miró"],theme:"Art",difficulty:"hard"},
+  {question:"The ceiling of the Sistine Chapel was painted by?",correct:"Michelangelo",incorrect:["Leonardo da Vinci","Raphael","Botticelli"],theme:"Art",difficulty:"medium"},
+  {question:"Salvador Dalí is best associated with which art movement?",correct:"Surrealism",incorrect:["Cubism","Impressionism","Pop Art"],theme:"Art",difficulty:"medium"},
+  {question:"Warli, a traditional tribal painting style, comes from which state?",correct:"Maharashtra",incorrect:["Odisha","Jharkhand","Kerala"],theme:"Art",difficulty:"hard"},
+  {question:"The famous sculpture 'The Thinker' was created by?",correct:"Auguste Rodin",incorrect:["Michelangelo","Donatello","Gian Lorenzo Bernini"],theme:"Art",difficulty:"hard"},
+  {question:"Leonardo da Vinci and Michelangelo were masters of which artistic period?",correct:"The Renaissance",incorrect:["The Baroque","Romanticism","Modernism"],theme:"Art",difficulty:"medium"},
+  {question:"Which art movement, led by Monet, focused on light and everyday scenes?",correct:"Impressionism",incorrect:["Cubism","Surrealism","Realism"],theme:"Art",difficulty:"medium"},
+  {question:"Who painted 'The Starry Night'?",correct:"Vincent van Gogh",incorrect:["Claude Monet","Paul Cézanne","Edvard Munch"],theme:"Art",difficulty:"medium"},
+  {question:"Pattachitra, a traditional cloth-based painting, is from which state?",correct:"Odisha",incorrect:["Punjab","Haryana","Kerala"],theme:"Art",difficulty:"hard"},
+  {question:"Andy Warhol was a leading figure of which art movement?",correct:"Pop Art",incorrect:["Cubism","Surrealism","Baroque"],theme:"Art",difficulty:"hard"},
+  {question:"Which three primary colours can be mixed to make other colours in paint?",correct:"Red, blue and yellow",incorrect:["Red, green and blue","Orange, green and purple","Black, white and grey"],theme:"Art",difficulty:"easy"},
+  {question:"Who painted 'Girl with a Pearl Earring'?",correct:"Johannes Vermeer",incorrect:["Rembrandt","Frans Hals","Jan van Eyck"],theme:"Art",difficulty:"hard"},
+  {question:"Tanjore (Thanjavur) painting, known for its gold foil, originates from which state?",correct:"Tamil Nadu",incorrect:["Kerala","Karnataka","Andhra Pradesh"],theme:"Art",difficulty:"hard"},
+
+  /* ---- MUSIC ---- */
+  {question:"Which Indian musician popularised the sitar around the world?",correct:"Ravi Shankar",incorrect:["Zakir Hussain","Bismillah Khan","Hariprasad Chaurasia"],theme:"Music",difficulty:"medium"},
+  {question:"Zakir Hussain is a world-renowned player of which instrument?",correct:"The tabla",incorrect:["The sitar","The flute","The sarod"],theme:"Music",difficulty:"medium"},
+  {question:"Ustad Bismillah Khan was a legendary maestro of which instrument?",correct:"The shehnai",incorrect:["The tabla","The sitar","The veena"],theme:"Music",difficulty:"hard"},
+  {question:"How many basic swaras (notes) are there in Indian classical music?",correct:"Seven",incorrect:["Five","Eight","Twelve"],theme:"Music",difficulty:"medium"},
+  {question:"Which composer continued to create masterpieces even after becoming deaf?",correct:"Ludwig van Beethoven",incorrect:["Wolfgang Mozart","Johann Bach","Frédéric Chopin"],theme:"Music",difficulty:"medium"},
+  {question:"Who is often called the 'Father of the Symphony'?",correct:"Joseph Haydn",incorrect:["Wolfgang Mozart","Johann Bach","George Handel"],theme:"Music",difficulty:"hard"},
+  {question:"'Raga' and 'Tala' are core concepts of which musical tradition?",correct:"Indian classical music",incorrect:["Jazz","Opera","Western pop"],theme:"Music",difficulty:"medium"},
+  {question:"Who composed the famous violin concertos 'The Four Seasons'?",correct:"Antonio Vivaldi",incorrect:["Johann Bach","George Handel","Wolfgang Mozart"],theme:"Music",difficulty:"medium"},
+  {question:"Which Italian musical term means 'very loud'?",correct:"Fortissimo",incorrect:["Pianissimo","Crescendo","Allegro"],theme:"Music",difficulty:"hard"},
+  {question:"A group of four musicians performing together is called a?",correct:"Quartet",incorrect:["Trio","Duet","Quintet"],theme:"Music",difficulty:"medium"},
+  {question:"The flute belongs to which family of instruments?",correct:"Woodwind",incorrect:["Brass","String","Percussion"],theme:"Music",difficulty:"medium"},
+  {question:"Which child prodigy composed the opera 'The Magic Flute'?",correct:"Wolfgang Amadeus Mozart",incorrect:["Ludwig van Beethoven","Joseph Haydn","Franz Schubert"],theme:"Music",difficulty:"hard"},
+  {question:"Pandit Hariprasad Chaurasia is celebrated for playing which instrument?",correct:"The flute (bansuri)",incorrect:["The sitar","The tabla","The sarod"],theme:"Music",difficulty:"hard"},
+  {question:"The sitar and sarod are examples of which type of instrument?",correct:"String instruments",incorrect:["Percussion instruments","Wind instruments","Brass instruments"],theme:"Music",difficulty:"medium"},
+  {question:"Which term describes the speed or pace of a piece of music?",correct:"Tempo",incorrect:["Pitch","Timbre","Dynamics"],theme:"Music",difficulty:"medium"},
+  {question:"Who composed the 'Brandenburg Concertos'?",correct:"Johann Sebastian Bach",incorrect:["Antonio Vivaldi","George Handel","Georg Telemann"],theme:"Music",difficulty:"hard"},
+  {question:"M. S. Subbulakshmi was a legendary singer of which classical tradition?",correct:"Carnatic music",incorrect:["Hindustani music","Ghazal","Qawwali"],theme:"Music",difficulty:"hard"},
+  {question:"Which instrument is traditionally called the 'king of instruments'?",correct:"The pipe organ",incorrect:["The piano","The harp","The cello"],theme:"Music",difficulty:"hard"},
+
+  /* ---- SPORTS ---- */
+  {question:"How many players are there in a football (soccer) team on the field?",correct:"11",incorrect:["9","10","12"],theme:"Sports",difficulty:"easy"},
+  {question:"In which sport would you perform a 'slam dunk'?",correct:"Basketball",incorrect:["Tennis","Football","Hockey"],theme:"Sports",difficulty:"easy"},
+  {question:"How many rings are there on the Olympic flag?",correct:"Five",incorrect:["Four","Six","Three"],theme:"Sports",difficulty:"easy"},
+  {question:"Which country has won the most men's FIFA World Cup titles?",correct:"Brazil",incorrect:["Germany","Italy","Argentina"],theme:"Sports",difficulty:"medium"},
+  {question:"In chess, which piece can move only diagonally?",correct:"The bishop",incorrect:["The rook","The knight","The pawn"],theme:"Sports",difficulty:"medium"},
+  {question:"The term 'love', meaning a score of zero, is used in which sport?",correct:"Tennis",incorrect:["Cricket","Golf","Boxing"],theme:"Sports",difficulty:"medium"},
+  {question:"A marathon race is approximately how long?",correct:"42 kilometres",incorrect:["21 kilometres","10 kilometres","100 kilometres"],theme:"Sports",difficulty:"medium"},
+  {question:"Which Indian cricketer is nicknamed the 'Master Blaster'?",correct:"Sachin Tendulkar",incorrect:["Kapil Dev","Virat Kohli","MS Dhoni"],theme:"Sports",difficulty:"medium"},
+  {question:"In which country did the sport of judo originate?",correct:"Japan",incorrect:["China","South Korea","Thailand"],theme:"Sports",difficulty:"hard"},
+  {question:"How many points is a touchdown worth in American football?",correct:"6",incorrect:["3","7","5"],theme:"Sports",difficulty:"hard"},
+
+  /* ---- NATURE / UNIVERSE ---- */
+  {question:"Which is the largest mammal in the world?",correct:"The blue whale",incorrect:["The elephant","The giraffe","The hippopotamus"],theme:"Nature",difficulty:"easy"},
+  {question:"Which is the fastest land animal?",correct:"The cheetah",incorrect:["The lion","The leopard","The horse"],theme:"Nature",difficulty:"easy"},
+  {question:"Which planet is known as Earth's 'twin' because of its similar size?",correct:"Venus",incorrect:["Mars","Mercury","Jupiter"],theme:"Nature",difficulty:"medium"},
+  {question:"What is a group of lions called?",correct:"A pride",incorrect:["A herd","A pack","A flock"],theme:"Nature",difficulty:"medium"},
+  {question:"Which is the tallest living animal in the world?",correct:"The giraffe",incorrect:["The elephant","The ostrich","The camel"],theme:"Nature",difficulty:"easy"},
+  {question:"How many planets are there in our Solar System?",correct:"Eight",incorrect:["Nine","Seven","Ten"],theme:"Nature",difficulty:"easy"},
+  {question:"The Sun is actually a?",correct:"Star",incorrect:["Planet","Moon","Comet"],theme:"Nature",difficulty:"easy"},
+  {question:"Which is the largest living species of bird?",correct:"The ostrich",incorrect:["The eagle","The emu","The albatross"],theme:"Nature",difficulty:"medium"},
+
+  /* ---- CURRENT AFFAIRS ---- */
+  {question:"Which country won the 2026 FIFA World Cup?",correct:"Spain",incorrect:["Argentina","France","Brazil"],theme:"Current Affairs",difficulty:"medium"},
+  {question:"Which three countries co-hosted the 2026 FIFA World Cup?",correct:"USA, Canada and Mexico",incorrect:["Brazil, Argentina and Uruguay","Spain, Portugal and France","Qatar, UAE and Saudi Arabia"],theme:"Current Affairs",difficulty:"medium"},
+  {question:"Which city will host the 2028 Summer Olympic Games?",correct:"Los Angeles",incorrect:["Paris","Brisbane","Tokyo"],theme:"Current Affairs",difficulty:"easy"},
+  {question:"Which city hosted the 2024 Summer Olympic Games?",correct:"Paris",incorrect:["London","Tokyo","Los Angeles"],theme:"Current Affairs",difficulty:"easy"},
+  {question:"In 2023, which Indian mission became the first to land near the Moon's south pole?",correct:"Chandrayaan-3",incorrect:["Chandrayaan-2","Mangalyaan","Gaganyaan"],theme:"Current Affairs",difficulty:"medium"},
+  {question:"In 2026, NASA's Artemis II mission carried astronauts around which world?",correct:"The Moon",incorrect:["Mars","Venus","An asteroid"],theme:"Current Affairs",difficulty:"medium"},
+  {question:"Which country now has the largest population in the world?",correct:"India",incorrect:["China","United States","Indonesia"],theme:"Current Affairs",difficulty:"medium"},
+  {question:"Which country hosted the G20 summit in 2023?",correct:"India",incorrect:["Indonesia","Brazil","Italy"],theme:"Current Affairs",difficulty:"medium"},
+  {question:"In which city are the headquarters of the United Nations located?",correct:"New York City",incorrect:["Geneva","Paris","Vienna"],theme:"Current Affairs",difficulty:"medium"},
+  {question:"The World Health Organization (WHO) is headquartered in which city?",correct:"Geneva",incorrect:["New York City","Rome","London"],theme:"Current Affairs",difficulty:"hard"},
+  {question:"Which country is the world's largest producer of coffee?",correct:"Brazil",incorrect:["Colombia","Vietnam","India"],theme:"Current Affairs",difficulty:"hard"},
+  {question:"Which country hosted the 2022 FIFA World Cup?",correct:"Qatar",incorrect:["Russia","Brazil","United States"],theme:"Current Affairs",difficulty:"medium"},
+  {question:"In which country were the 2026 Winter Olympics held?",correct:"Italy",incorrect:["France","United States","Japan"],theme:"Current Affairs",difficulty:"medium"},
+  {question:"Which Australian city will host the 2032 Summer Olympic Games?",correct:"Brisbane",incorrect:["Sydney","Melbourne","Perth"],theme:"Current Affairs",difficulty:"hard"},
+  {question:"What is the national aquatic animal of India?",correct:"The Gangetic dolphin",incorrect:["The blue whale","The olive ridley turtle","The saltwater crocodile"],theme:"Current Affairs",difficulty:"hard"},
+  {question:"The Nobel Peace Prize is awarded each year in which city?",correct:"Oslo",incorrect:["Stockholm","Geneva","Brussels"],theme:"Current Affairs",difficulty:"hard"},
+
+  /* ---- LIFE SKILLS ---- */
+  {question:"Your friend is sad after losing a match. What is the kindest thing to do?",correct:"Comfort and encourage them",incorrect:["Laugh at them","Ignore them","Tell them they are bad at sports"],theme:"Life Skills",difficulty:"easy"},
+  {question:"You accidentally break your friend's toy. The honest thing to do is to?",correct:"Tell them and apologise",incorrect:["Hide it","Blame someone else","Pretend nothing happened"],theme:"Life Skills",difficulty:"easy"},
+  {question:"You feel very angry. A healthy way to calm down is to?",correct:"Take deep breaths and pause",incorrect:["Shout at others","Throw things","Break something"],theme:"Life Skills",difficulty:"easy"},
+  {question:"A new student sits alone in class. Showing empathy means you?",correct:"Invite them to join you",incorrect:["Point and stare","Ignore them","Tell them to move"],theme:"Life Skills",difficulty:"easy"},
+  {question:"You don't understand a topic in class. The best step is to?",correct:"Ask the teacher for help",incorrect:["Give up","Copy from a friend","Skip it forever"],theme:"Life Skills",difficulty:"easy"},
+  {question:"In a group project, a teammate disagrees with you. A good approach is to?",correct:"Listen and find a solution together",incorrect:["Insist you are always right","Quit the group","Ignore their idea"],theme:"Life Skills",difficulty:"medium"},
+  {question:"You see someone being bullied. The responsible thing to do is to?",correct:"Tell a trusted adult",incorrect:["Join in","Laugh along","Walk away and forget it"],theme:"Life Skills",difficulty:"easy"},
+  {question:"You made a mistake in your homework. A growth mindset means you?",correct:"Learn from it and try again",incorrect:["Decide you're a failure","Never attempt it again","Blame the teacher"],theme:"Life Skills",difficulty:"medium"},
+  {question:"Effective communication means you?",correct:"Listen carefully and speak clearly",incorrect:["Interrupt others often","Talk over people","Refuse to explain"],theme:"Life Skills",difficulty:"medium"},
+  {question:"A good way to cope with exam stress is to?",correct:"Plan, take breaks and sleep well",incorrect:["Panic the night before","Skip meals to study","Stay up all night"],theme:"Life Skills",difficulty:"medium"},
+  {question:"Online, a stranger asks for your home address. You should?",correct:"Refuse and tell a parent",incorrect:["Send it politely","Share your school too","Agree to meet them"],theme:"Life Skills",difficulty:"easy"},
+  {question:"Self-awareness means understanding your own?",correct:"Feelings and strengths",incorrect:["Neighbours' habits","Favourite TV shows","Homework only"],theme:"Life Skills",difficulty:"medium"},
+  {question:"A friend shares a worry with you in confidence. A caring response is to?",correct:"Listen and support them",incorrect:["Tell everyone","Make fun of them","Change the subject"],theme:"Life Skills",difficulty:"easy"},
+  {question:"You and your sibling both want the last snack. A fair solution is to?",correct:"Share it between you",incorrect:["Grab it first","Hide it away","Argue loudly"],theme:"Life Skills",difficulty:"easy"},
+  {question:"Good time management means you?",correct:"Plan tasks and finish on time",incorrect:["Leave everything to the last minute","Do only what is fun","Ignore deadlines"],theme:"Life Skills",difficulty:"medium"},
+  {question:"If you fail at something new, resilience means you?",correct:"Keep practising and improve",incorrect:["Give up at once","Feel worthless","Avoid all challenges"],theme:"Life Skills",difficulty:"medium"},
+  {question:"You promised to help a friend but now feel lazy. The right thing is to?",correct:"Keep your promise",incorrect:["Make an excuse","Simply not turn up","Blame the weather"],theme:"Life Skills",difficulty:"easy"},
+  {question:"Critical thinking means you?",correct:"Question and check the facts before believing",incorrect:["Believe everything you read","Follow the crowd always","Never ask questions"],theme:"Life Skills",difficulty:"medium"}
+];
+CURATED.forEach(q=>{ q.section = THEME_SECTION[q.theme] || "General Awareness"; });
+
+/* ---------- Live GK from Open Trivia DB (medium/hard only) ---------- */
+const LIVE = [];
+let sessionToken = null;
+const ADULT_RE = /\b(sex|sexual|porn|nude|naked|erotic|orgasm|penis|vagina|breast|condom|cocaine|heroin|marijuana|cannabis|beer|wine|whiskey|vodka|alcohol|cigarette|tobacco|casino|brothel|damned)\b/i;
+const CAT_MAP = {"History":"History","Geography":"Geography","Science & Nature":"Science","Entertainment: Music":"Music","Art":"Art"};
+function decodeHTML(s){ const t=document.createElement("textarea"); t.innerHTML=s; return t.value; }
+async function getToken(){ try{ const r=await fetch("https://opentdb.com/api_token.php?command=request"); const j=await r.json(); if(j.response_code===0) sessionToken=j.token; }catch(e){} }
+async function fetchLive(){
+  try{
+    let url="https://opentdb.com/api.php?amount=50&type=multiple"; if(sessionToken) url+="&token="+sessionToken;
+    const r=await fetch(url); const j=await r.json();
+    if(j.response_code===3||j.response_code===4){ await getToken(); return 0; }
+    if(j.response_code!==0||!Array.isArray(j.results)) return 0;
+    let added=0;
+    j.results.forEach(it=>{
+      const cat=decodeHTML(it.category||""); if(!(cat in CAT_MAP)) return;
+      if(it.difficulty==="easy") return;
+      const q=decodeHTML(it.question||""); const correct=decodeHTML(it.correct_answer||"");
+      const incorrect=(it.incorrect_answers||[]).map(decodeHTML);
+      if(incorrect.length!==3||!correct) return;
+      const blob=(q+" "+correct+" "+incorrect.join(" ")).toLowerCase(); if(ADULT_RE.test(blob)) return;
+      LIVE.push({question:q,correct:correct,incorrect:incorrect,theme:CAT_MAP[cat],section:"General Awareness",difficulty:it.difficulty||"medium"}); added++;
+    });
+    return added;
+  }catch(e){ return 0; }
+}
+let fetching=false;
+async function loadLive(){ if(fetching) return 0; fetching=true; if(!sessionToken) await getToken(); const n=await fetchLive(); fetching=false; return n; }
+
+/* ---------- Utilities ---------- */
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function ri(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function escapeHTML(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function themeEmoji(t){ return ({History:"🏛️",Art:"🎨",Music:"🎵",Geography:"🌍",Science:"🔬",Sports:"🏅",Nature:"🌿","Current Affairs":"📰","Life Skills":"💡","Number Series":"🔢","Letter Series":"🔤","Coding-Decoding":"🔐","Analogy":"➗","Odd One Out":"🧩","Aptitude":"📊"})[t]||"⭐"; }
+function show(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active")); document.getElementById(id).classList.add("active"); }
+
+/* ---------- INFINITE Reasoning generator ---------- */
+function finishGen(question,correct,dist,theme,diff,expl){
+  correct=String(correct);
+  const inc=[];
+  for(const d of dist){ const s=String(d); if(s!==correct && !inc.includes(s)) inc.push(s); if(inc.length===3) break; }
+  let g=1;
+  while(inc.length<3){
+    const n=Number(correct); let cand;
+    if(!isNaN(n)&&correct.trim()!=="") cand=String(n+(inc.length+1)*(g%2?1:-1)*g);
+    else cand=correct+" ".repeat(inc.length+1);
+    if(cand!==correct && !inc.includes(cand)) inc.push(cand);
+    if(++g>30) break;
+  }
+  while(inc.length<3) inc.push(String(ri(1,999)));
+  return {question:question,correct:correct,incorrect:inc.slice(0,3),theme:theme,section:"General Awareness",difficulty:diff,generated:true,explanation:expl};
+}
+function genNumberSeries(){
+  const type=pick(["arith","geom","square","incr"]);
+  if(type==="arith"){ const s=ri(1,9),d=ri(2,9); const t=[]; for(let i=0;i<6;i++)t.push(s+i*d);
+    return finishGen(t.slice(0,5).join(", ")+", ?", t[5], [t[5]+d,t[5]-d,t[5]+1], "Number Series","medium","Add "+d+" each time."); }
+  if(type==="geom"){ const s=ri(2,4),r=pick([2,3]); const t=[]; for(let i=0;i<5;i++)t.push(s*Math.pow(r,i));
+    return finishGen(t.slice(0,4).join(", ")+", ?", t[4], [t[4]+s,t[4]-r,Math.round(t[4]*1.5)], "Number Series","hard","Multiply by "+r+" each time."); }
+  if(type==="square"){ const k=ri(1,4); const t=[]; for(let i=0;i<5;i++)t.push((k+i)*(k+i));
+    return finishGen(t.slice(0,4).join(", ")+", ?", t[4], [t[4]-1,t[4]+1,t[4]-3], "Number Series","hard","These are perfect squares."); }
+  const s=ri(1,9); const t=[s]; let add=1; for(let i=1;i<5;i++){ t.push(t[i-1]+add); add++; }
+  return finishGen(t.slice(0,4).join(", ")+", ?", t[4], [t[4]+1,t[4]-1,t[4]+2], "Number Series","hard","Add 1, then 2, then 3, then 4…");
+}
+function genLetterSeries(){
+  const step=ri(1,3); const start=ri(0,Math.max(0,25-4*step)); const L=[];
+  for(let i=0;i<5;i++) L.push(String.fromCharCode(65+start+i*step));
+  const c=L[4]; const cc=c.charCodeAt(0);
+  const dist=[String.fromCharCode(Math.min(90,cc+1)),String.fromCharCode(Math.max(65,cc-1)),String.fromCharCode(Math.min(90,cc+2))];
+  return finishGen(L.slice(0,4).join(", ")+", ?", c, dist, "Letter Series","medium","Each letter moves "+step+" step"+(step>1?"s":"")+" forward.");
+}
+function enc(w,sh){ return w.split("").map(ch=>String.fromCharCode(65+((ch.charCodeAt(0)-65+sh)%26))).join(""); }
+function genCoding(){
+  const words=["CAT","DOG","SUN","MAP","PEN","CUP","BAT","BOX","CAR","BUS","HEN","FOX","OWL","ANT"];
+  const sh=pick([1,2,3]); const w1=pick(words); let w2=pick(words); let guard=0; while(w2===w1&&guard++<10) w2=pick(words);
+  const correct=enc(w2,sh);
+  return finishGen("If "+w1+" is coded as "+enc(w1,sh)+", how is "+w2+" coded?", correct,
+    [enc(w2,sh+1),enc(w2,(sh+25)%26),w2.split("").reverse().join("")], "Coding-Decoding","medium",
+    "Each letter shifts "+sh+" place"+(sh>1?"s":"")+" forward in the alphabet.");
+}
+function genAnalogy(){
+  const rule=pick(["square","cube","double","triple","plus"]);
+  let a,b,f,name;
+  if(rule==="cube"){ a=ri(2,5); b=ri(2,5); f=n=>n*n*n; name="cubed (n × n × n)"; }
+  else if(rule==="square"){ a=ri(2,9); b=ri(2,9); f=n=>n*n; name="squared (n × n)"; }
+  else if(rule==="double"){ a=ri(3,12); b=ri(3,12); f=n=>2*n; name="doubled"; }
+  else if(rule==="triple"){ a=ri(2,9); b=ri(2,9); f=n=>3*n; name="multiplied by 3"; }
+  else { const k=ri(3,9); a=ri(3,15); b=ri(3,15); f=n=>n+k; name="increased by "+k; }
+  const fb=f(b);
+  return finishGen(a+" : "+f(a)+"  ::  "+b+" : ?", fb, [fb+1,fb-1,f(b+1)], "Analogy",(rule==="cube"||rule==="triple")?"hard":"medium",
+    "The first number is "+name+" to get the second.");
+}
+function genOddNumber(){
+  const prop=pick(["even","odd","mult5","mult3","square"]);
+  const set=new Set(); let three=[], out;
+  const rnd=(f)=>{ let x, g=0; do{ x=ri(2,49); g++; }while(!f(x)&&g<50); return x; };
+  const rndNot=(f)=>{ let x, g=0; do{ x=ri(2,49); g++; }while(f(x)&&g<50); return x; };
+  let f,desc;
+  if(prop==="even"){ f=n=>n%2===0; desc="even numbers"; }
+  else if(prop==="odd"){ f=n=>n%2===1; desc="odd numbers"; }
+  else if(prop==="mult5"){ f=n=>n%5===0; desc="multiples of 5"; }
+  else if(prop==="mult3"){ f=n=>n%3===0; desc="multiples of 3"; }
+  else { const sq=new Set([4,9,16,25,36,49]); f=n=>sq.has(n); desc="perfect squares"; }
+  while(three.length<3){ const x=rnd(f); if(!set.has(x)){ set.add(x); three.push(x); } }
+  do{ out=rndNot(f); }while(set.has(out));
+  return finishGen("Which number does NOT belong with the others?", out, three, "Odd One Out","medium","The other three are all "+desc+".");
+}
+const GROUPS={Fruits:["Apple","Banana","Mango","Orange","Grapes","Papaya","Guava"],
+  Vegetables:["Carrot","Potato","Onion","Spinach","Cabbage","Brinjal"],
+  Animals:["Tiger","Elephant","Horse","Camel","Deer","Bear"],
+  Birds:["Sparrow","Parrot","Peacock","Eagle","Pigeon","Crow"],
+  Colours:["Red","Blue","Green","Yellow","Purple","Orange"],
+  Instruments:["Sitar","Flute","Tabla","Violin","Drum","Guitar"],
+  Sports:["Cricket","Hockey","Tennis","Football","Chess","Boxing"],
+  Metals:["Gold","Iron","Copper","Silver","Aluminium","Zinc"],
+  Shapes:["Circle","Square","Triangle","Rectangle","Pentagon"]};
+function genOddCategory(){
+  const keys=Object.keys(GROUPS); const mainKey=pick(keys); let otherKey=pick(keys); let g=0;
+  while(otherKey===mainKey&&g++<10) otherKey=pick(keys);
+  const three=shuffle(GROUPS[mainKey]).slice(0,3); const out=pick(GROUPS[otherKey].filter(x=>!three.includes(x)));
+  return finishGen("Which one does NOT belong with the others?", out, three, "Odd One Out","easy","The other three are all "+mainKey.toLowerCase()+".");
+}
+function genPercent(){
+  const p=pick([5,10,20,25,50]); const N=pick([20,40,60,80,100,120,160,200]); const c=p*N/100;
+  return finishGen("What is "+p+"% of "+N+"?", c, [c+p,Math.max(0,c-p),c+N/10], "Aptitude","medium",p+"% of "+N+" = "+c+".");
+}
+function genAverage(){
+  const m=ri(5,20); const a=m-ri(1,3), b=m+ri(1,3), c=3*m-a-b;
+  return finishGen("What is the average of "+a+", "+b+" and "+c+"?", m, [m+1,m-1,m+2], "Aptitude","medium","("+a+" + "+b+" + "+c+") ÷ 3 = "+m+".");
+}
+const GENERATORS=[genNumberSeries,genNumberSeries,genLetterSeries,genCoding,genAnalogy,genOddNumber,genOddCategory,genPercent,genAverage];
+function genReasoning(hard){
+  let q, guard=0;
+  do{ q=pick(GENERATORS)(); guard++; }while(hard && q.difficulty!=="hard" && guard<12);
+  return q;
+}
+
+/* ---------- Shared question object prep ---------- */
+function prep(srcObj){
+  const options=shuffle([srcObj.correct,...srcObj.incorrect]);
+  return {src:srcObj, options:options, answerIndex:options.indexOf(srcObj.correct)};
+}
+
+/* ---------- Sound / confetti / background ---------- */
+let audioCtx=null, muted=false;
+function initAudio(){ if(!audioCtx){ try{ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } }
+function tone(f,d,type,when){ if(muted||!audioCtx) return; const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type||"sine";o.frequency.value=f;const t=audioCtx.currentTime+(when||0);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.22,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+  o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+d+0.02); }
+function sCorrect(){ tone(660,0.12,"sine",0); tone(880,0.16,"sine",0.11); }
+function sWrong(){ tone(200,0.28,"sawtooth",0); tone(150,0.3,"sawtooth",0.04); }
+function sWin(){ [523,659,784,1047].forEach((f,i)=>tone(f,0.2,"triangle",i*0.13)); }
+const cvs=document.getElementById("confetti"), cx=cvs.getContext("2d"); let parts=[], rafOn=false;
+function sizeC(){ cvs.width=innerWidth; cvs.height=innerHeight; } addEventListener("resize",sizeC); sizeC();
+function confetti(n){ const col=["#ffd23f","#ff5da2","#35c1ff","#7ed957","#ff8a3d","#a06bff"];
+  for(let i=0;i<(n||40);i++) parts.push({x:Math.random()*cvs.width,y:-20-Math.random()*cvs.height*0.3,vx:(Math.random()-0.5)*3,vy:2+Math.random()*4,s:6+Math.random()*7,rot:Math.random()*6.28,vr:(Math.random()-0.5)*0.3,c:col[Math.floor(Math.random()*col.length)],life:110+Math.random()*50});
+  if(!rafOn){ rafOn=true; requestAnimationFrame(tC); } }
+function tC(){ cx.clearRect(0,0,cvs.width,cvs.height); parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.05;p.rot+=p.vr;p.life--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.6);cx.restore();}); parts=parts.filter(p=>p.life>0&&p.y<cvs.height+40); if(parts.length) requestAnimationFrame(tC); else { rafOn=false; cx.clearRect(0,0,cvs.width,cvs.height);} }
+const bg=document.getElementById("bg"), bx=bg.getContext("2d"); let stars=[];
+function sizeB(){ bg.width=innerWidth; bg.height=innerHeight; stars=[]; const n=Math.min(70,Math.floor(innerWidth*innerHeight/18000));
+  for(let i=0;i<n;i++) stars.push({x:Math.random()*bg.width,y:Math.random()*bg.height,r:Math.random()*1.6+0.4,a:Math.random()*0.5+0.2,tw:Math.random()*0.02+0.005,vy:-(Math.random()*0.2+0.05),ph:Math.random()*6.28}); }
+addEventListener("resize",sizeB); sizeB();
+function tB(){ bx.clearRect(0,0,bg.width,bg.height); for(const s of stars){ s.ph+=s.tw;s.y+=s.vy; if(s.y<-4){s.y=bg.height+4;s.x=Math.random()*bg.width;} const a=s.a*(0.6+0.4*Math.sin(s.ph)); bx.beginPath();bx.arc(s.x,s.y,s.r,0,6.28);bx.fillStyle="rgba(255,231,168,"+a.toFixed(3)+")";bx.fill(); } requestAnimationFrame(tB); }
+requestAnimationFrame(tB);
+
+/* ---------- Practice mode ---------- */
+const PRACTICE_SECTIONS=["General Awareness","Reasoning","Current Affairs","Life Skills"];
+let selected=new Set(PRACTICE_SECTIONS);
+let pAnswered=false, pAdvanced=false, pCurrent=null;
+let pSeen=new Set(), pAnsweredCount=0, pCorrect=0, pMissed=[];
+let pMode="practice"; let retrySource=[], retryIdx=0;
+
+function renderChips(){
+  const box=document.getElementById("topicChips"); box.innerHTML="";
+  PRACTICE_SECTIONS.forEach(t=>{
+    const c=document.createElement("div"); c.className="chip active"; c.dataset.k=t;
+    c.innerHTML='<span class="tick">✓</span>'+t;
+    c.onclick=()=>{ c.classList.toggle("active"); if(c.classList.contains("active")) selected.add(t); else selected.delete(t);
+      if(selected.size===0){ c.classList.add("active"); selected.add(t); } };
+    box.appendChild(c);
+  });
+}
+function nonReasoningPool(){
+  const secs=[...selected].filter(s=>s!=="Reasoning");
+  if(secs.length===0) return [];
+  return CURATED.concat(LIVE).filter(q=>secs.includes(q.section));
+}
+function drawPractice(){
+  if(pMode==="retry"){
+    if(retryIdx>=retrySource.length) return endPractice();
+    pCurrent=prep(retrySource[retryIdx++]); pAnswered=false; pAdvanced=false; return renderPractice();
+  }
+  const useR=selected.has("Reasoning");
+  let pool=nonReasoningPool().filter(q=>!pSeen.has(q.question));
+  const onlyR=[...selected].every(s=>s==="Reasoning");
+  if(useR && (onlyR || pool.length===0 || Math.random()<0.4)){
+    pCurrent=prep(genReasoning(false)); pAnswered=false; pAdvanced=false; return renderPractice();
+  }
+  if(pool.length===0){ pSeen=new Set(); pool=nonReasoningPool(); }
+  if(pool.length===0){ if(useR){ pCurrent=prep(genReasoning(false)); pAnswered=false; pAdvanced=false; return renderPractice(); } return endPractice(); }
+  const q=pick(pool); pSeen.add(q.question);
+  pCurrent=prep(q); pAnswered=false; pAdvanced=false; renderPractice();
+  if(nonReasoningPool().filter(x=>!pSeen.has(x.question)).length<8) loadLive();
+}
+function renderPractice(){
+  const q=pCurrent, src=q.src;
+  document.getElementById("pTopic").textContent=themeEmoji(src.theme)+"  "+(src.section==="General Awareness"&&src.generated?"Reasoning · "+src.theme:src.section+(src.theme&&src.theme!==src.section?" · "+src.theme:""));
+  document.getElementById("pCount").textContent = pMode==="retry" ? ("Review "+Math.min(retryIdx,retrySource.length)+" / "+retrySource.length) : ("Question "+(pAnsweredCount+1));
+  document.getElementById("pText").textContent=src.question;
+  document.getElementById("okCount").textContent=pCorrect;
+  document.getElementById("noCount").textContent=pMissed.length;
+  const box=document.getElementById("pOptions"); box.innerHTML="";
+  q.options.forEach((opt,idx)=>{ const b=document.createElement("button"); b.className="opt"; b.dataset.idx=idx;
+    b.style.animation="rise .3s ease "+(idx*0.05)+"s both";
+    b.innerHTML='<span class="let">'+"ABCD"[idx]+'</span><span class="txt">'+escapeHTML(opt)+'</span>';
+    b.onclick=()=>answerPractice(idx,b); box.appendChild(b); });
+  const fb=document.getElementById("pFeedback"); fb.className="feedback"; fb.innerHTML="";
+  document.getElementById("pNext").classList.add("hidden");
+}
+function answerPractice(idx,btn){
+  if(pAnswered) return; pAnswered=true; pAnsweredCount++;
+  document.querySelectorAll("#pOptions .opt").forEach(o=>o.disabled=true);
+  const q=pCurrent, ok=idx===q.answerIndex, fb=document.getElementById("pFeedback");
+  if(ok){ pCorrect++; btn.classList.add("correct"); btn.insertAdjacentHTML("beforeend",'<span class="mk">✓</span>'); sCorrect(); confetti(26);
+    fb.className="feedback good show"; fb.innerHTML="✅ <span>Correct — well done!</span>"+(q.src.explanation?'<span class="why">'+escapeHTML(q.src.explanation)+'</span>':''); }
+  else{ btn.classList.add("wrong"); btn.insertAdjacentHTML("beforeend",'<span class="mk">✗</span>');
+    const cb=document.querySelector('#pOptions .opt[data-idx="'+q.answerIndex+'"]'); if(cb){ cb.classList.add("correct"); cb.insertAdjacentHTML("beforeend",'<span class="mk">✓</span>'); }
+    sWrong(); const card=document.getElementById("pCard"); card.classList.add("shake"); setTimeout(()=>card.classList.remove("shake"),420);
+    fb.className="feedback bad show"; fb.innerHTML="❌ <span>Correct answer: <b>"+escapeHTML(q.options[q.answerIndex])+"</b></span>"+(q.src.explanation?'<span class="why">'+escapeHTML(q.src.explanation)+'</span>':'');
+    pMissed.push({src:q.src, chosen:q.options[idx]}); }
+  document.getElementById("okCount").textContent=pCorrect; document.getElementById("noCount").textContent=pMissed.length;
+  const nb=document.getElementById("pNext"); nb.classList.remove("hidden"); nb.focus();
+  if(ok) setTimeout(()=>advancePractice(),1000);
+}
+function advancePractice(){ if(!pAnswered||pAdvanced) return; pAdvanced=true; drawPractice(); }
+function startPractice(){ initAudio(); pMode="practice"; pSeen=new Set(); pAnsweredCount=0; pCorrect=0; pMissed=[]; show("practiceScreen"); drawPractice(); loadLive(); }
+function startRetry(){ initAudio(); retrySource=pMissed.map(m=>m.src); retryIdx=0; pMode="retry"; pAnsweredCount=0; pCorrect=0; pMissed=[]; show("practiceScreen"); drawPractice(); }
+function endPractice(){ showResults("practice"); }
+
+/* ---------- Mock mode ---------- */
+let mockQs=[], mockIdx=0, mockAns=[], timeLeft=3600, timerId=null;
+function takeUnique(arr,n,used){ const out=[]; const pool=shuffle(arr); for(const q of pool){ if(out.length>=n) break; if(!used.has(q.question)){ used.add(q.question); out.push(q); } } return out; }
+function buildMock(){
+  const used=new Set();
+  const gk=CURATED.filter(q=>q.section==="General Awareness");
+  const ca=CURATED.filter(q=>q.section==="Current Affairs");
+  const ls=CURATED.filter(q=>q.section==="Life Skills");
+  const gkPick=takeUnique(gk.concat(LIVE.filter(q=>q.section==="General Awareness")),20,used);
+  const reasoning=[]; for(let i=0;i<10;i++) reasoning.push(genReasoning(false));
+  const gaAll=shuffle(gkPick.concat(reasoning)); // 30
+  const caPick=takeUnique(ca,10,used);
+  const lsPick=takeUnique(ls,5,used);
+  const hardGK=takeUnique(gk.filter(q=>q.difficulty==="hard"),3,used);
+  const hardR=[]; for(let i=0;i<2;i++) hardR.push(genReasoning(true));
+  const achievers=shuffle(hardGK.concat(hardR)); // 5
+  const slots=[];
+  gaAll.forEach(q=>slots.push({p:prep(q),section:"General Awareness",marks:1}));
+  caPick.forEach(q=>slots.push({p:prep(q),section:"Current Affairs",marks:1}));
+  lsPick.forEach(q=>slots.push({p:prep(q),section:"Life Skills",marks:1}));
+  achievers.forEach(q=>slots.push({p:prep(q),section:"Achievers",marks:3}));
+  return slots;
+}
+function startMock(){
+  initAudio(); mockQs=buildMock(); mockIdx=0; mockAns=new Array(mockQs.length).fill(null);
+  timeLeft=3600; show("mockScreen"); renderMock(); startTimer();
+}
+function startTimer(){ clearInterval(timerId); updateTimer(); timerId=setInterval(()=>{ timeLeft--; updateTimer(); if(timeLeft<=0){ clearInterval(timerId); submitMock(); } },1000); }
+function updateTimer(){ const m=Math.floor(timeLeft/60), s=timeLeft%60; const el=document.getElementById("timer");
+  el.textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s; el.className="timer"+(timeLeft<=60?" crit":(timeLeft<=300?" warn":"")); }
+function renderMock(){
+  const slot=mockQs[mockIdx], q=slot.p, src=q.src;
+  document.getElementById("mTopic").textContent=(slot.section==="Achievers"?"🏆 Achievers":themeEmoji(src.theme)+" "+slot.section);
+  document.getElementById("mCount").textContent="Question "+(mockIdx+1)+" / "+mockQs.length;
+  document.getElementById("mMarks").textContent=slot.marks+" mark"+(slot.marks>1?"s":"");
+  document.getElementById("mText").textContent=src.question;
+  const box=document.getElementById("mOptions"); box.innerHTML="";
+  q.options.forEach((opt,idx)=>{ const b=document.createElement("button"); b.className="opt"+(mockAns[mockIdx]===idx?" sel":""); b.dataset.idx=idx;
+    b.innerHTML='<span class="let">'+"ABCD"[idx]+'</span><span class="txt">'+escapeHTML(opt)+'</span>';
+    b.onclick=()=>{ mockAns[mockIdx]=idx; renderMock(); }; box.appendChild(b); });
+  document.getElementById("mPrev").disabled=(mockIdx===0);
+  const nx=document.getElementById("mNext"); nx.textContent = (mockIdx===mockQs.length-1)?"Review ✓":"Next →";
+}
+function mockNext(){ if(mockIdx<mockQs.length-1){ mockIdx++; renderMock(); } else { submitMock(); } }
+function mockPrev(){ if(mockIdx>0){ mockIdx--; renderMock(); } }
+function submitMock(){
+  clearInterval(timerId);
+  showResults("mock");
+}
+
+/* ---------- Results (shared) ---------- */
+function showResults(kind){
+  show("resultsScreen");
+  const breakdown=document.getElementById("breakdown");
+  const list=document.getElementById("reviewList"), head=document.getElementById("reviewHead"), retryBtn=document.getElementById("retryBtn");
+  const emoji=document.getElementById("rEmoji"), title=document.getElementById("rTitle"), score=document.getElementById("rScore"), pctEl=document.getElementById("rPct"), msg=document.getElementById("rMsg");
+  let wrong=[];
+  if(kind==="mock"){
+    const secs={"General Awareness":{g:0,m:0},"Current Affairs":{g:0,m:0},"Life Skills":{g:0,m:0},"Achievers":{g:0,m:0}};
+    let got=0; const max=60;
+    mockQs.forEach((slot,i)=>{ const sel=mockAns[i]; const ok=sel!==null&&sel===slot.p.answerIndex; secs[slot.section].m+=slot.marks;
+      if(ok){ got+=slot.marks; secs[slot.section].g+=slot.marks; } else { wrong.push({src:slot.p.src, chosen:(sel!==null?slot.p.options[sel]:null), section:slot.section}); } });
+    const pct=Math.round(got/max*100);
+    score.textContent=got+" / 60"; pctEl.textContent=pct+"%  ·  no negative marking";
+    if(pct>=90){ emoji.textContent="🏆"; title.textContent="Gold-medal performance!"; sWin(); confetti(220); }
+    else if(pct>=75){ emoji.textContent="🥈"; title.textContent="Excellent — nearly there!"; confetti(120); }
+    else if(pct>=55){ emoji.textContent="🥉"; title.textContent="Good — keep pushing!"; }
+    else { emoji.textContent="📚"; title.textContent="Solid start — let's improve!"; }
+    msg.textContent="Mock complete in exam conditions. Focus your revision on the weaker sections below.";
+    breakdown.style.display="flex"; breakdown.innerHTML="";
+    Object.keys(secs).forEach(k=>{ const o=secs[k]; const p=o.m?Math.round(o.g/o.m*100):0;
+      breakdown.innerHTML+='<div class="brow"><span class="bl">'+ (k==="Achievers"?"🏆":"•") +' '+k+'</span><span class="track"><span class="fill" style="width:'+p+'%"></span></span><span class="bv">'+o.g+" / "+o.m+'</span></div>'; });
+    retryBtn.style.display = wrong.length?"inline-block":"none";
+    document.getElementById("againBtn").textContent="📝 New mock";
+  } else {
+    breakdown.style.display="none";
+    const total=pAnsweredCount, right=pCorrect, pct=total?Math.round(right/total*100):0;
+    wrong=pMissed.map(m=>({src:m.src,chosen:m.chosen,section:m.src.section}));
+    score.textContent=right+" / "+total; pctEl.textContent= total? (pct+"% correct") : "No questions answered yet";
+    if(total===0){ emoji.textContent="🙂"; title.textContent="Session ended"; }
+    else if(pct>=90){ emoji.textContent="🏆"; title.textContent="Olympiad-ready!"; sWin(); confetti(200); }
+    else if(pct>=70){ emoji.textContent="🌟"; title.textContent="Great job!"; confetti(90); }
+    else if(pct>=50){ emoji.textContent="💪"; title.textContent="Good effort!"; }
+    else { emoji.textContent="📚"; title.textContent="Keep practising!"; }
+    msg.textContent= total? "Review the questions below, then use “Retry my mistakes”." : "Start again whenever you're ready!";
+    retryBtn.style.display = wrong.length?"inline-block":"none";
+    document.getElementById("againBtn").textContent="✨ Go again";
+  }
+  resultsWrong=wrong;
+  list.innerHTML="";
+  if(wrong.length===0){ head.style.display="none"; if((kind==="mock")||(pAnsweredCount>0)) list.innerHTML='<div class="allright">🎉 Everything correct — nothing to review!</div>'; }
+  else{
+    head.style.display="flex"; head.innerHTML="📚 Review these "+wrong.length+" question"+(wrong.length>1?"s":"")+":";
+    wrong.forEach(w=>{ const d=document.createElement("div"); d.className="rev";
+      d.innerHTML='<div class="rtop"><span class="rtopic">'+themeEmoji(w.src.theme)+" "+escapeHTML(w.section||w.src.section)+'</span></div>'+
+        '<div class="rq">'+escapeHTML(w.src.question)+'</div>'+
+        '<div class="line yours"><span class="x">✗</span><span>Your answer: '+escapeHTML(w.chosen!==null&&w.chosen!==undefined?w.chosen:"Not answered")+'</span></div>'+
+        '<div class="line right"><span class="c">✓</span><span>Correct answer: '+escapeHTML(w.src.correct)+'</span></div>'+
+        (w.src.explanation?'<div class="why">💡 '+escapeHTML(w.src.explanation)+'</div>':'');
+      list.appendChild(d); });
+  }
+}
+let resultsWrong=[];
+function retryMistakes(){ // practice through the wrong ones
+  const srcs=resultsWrong.map(w=>w.src); if(!srcs.length) return;
+  initAudio(); retrySource=srcs; retryIdx=0; pMode="retry"; pAnsweredCount=0; pCorrect=0; pMissed=[]; show("practiceScreen"); drawPractice();
+}
+let lastKind="practice";
+
+/* ---------- Wire up ---------- */
+renderChips();
+document.getElementById("startPractice").onclick=()=>{ lastKind="practice"; startPractice(); };
+document.getElementById("startMock").onclick=()=>{ lastKind="mock"; startMock(); };
+document.getElementById("endBtn").onclick=endPractice;
+document.getElementById("pNext").onclick=advancePractice;
+document.getElementById("mNext").onclick=mockNext;
+document.getElementById("mPrev").onclick=mockPrev;
+document.getElementById("submitBtn").onclick=()=>{ if(confirm("Submit the test and see your score?")) submitMock(); };
+document.getElementById("retryBtn").onclick=retryMistakes;
+document.getElementById("againBtn").onclick=()=>{ if(lastKind==="mock") startMock(); else startPractice(); };
+document.getElementById("homeBtn").onclick=()=>show("startScreen");
+document.getElementById("soundBtn").onclick=function(){ muted=!muted; this.textContent=muted?"🔇 Muted":"🔊 Sound"; if(!muted) initAudio(); };
+addEventListener("keydown",e=>{
+  const k=e.key.toLowerCase(); const map={"1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3};
+  if(document.getElementById("practiceScreen").classList.contains("active")){
+    if(!pAnswered && k in map){ const b=document.querySelector('#pOptions .opt[data-idx="'+map[k]+'"]'); if(b&&!b.disabled) b.click(); }
+    else if(pAnswered && (k==="enter"||k===" ")){ e.preventDefault(); advancePractice(); }
+  } else if(document.getElementById("mockScreen").classList.contains("active")){
+    if(k in map){ const b=document.querySelector('#mOptions .opt[data-idx="'+map[k]+'"]'); if(b) b.click(); }
+    else if(k==="enter"){ e.preventDefault(); mockNext(); }
+  }
+});
+
+/* ---------- Preload live GK ---------- */
+(async function(){
+  const note=document.getElementById("liveNote");
+  await loadLive();
+  const base=CURATED.length;
+  if(LIVE.length>0) note.innerHTML='<span class="live-dot on"></span>Ready! '+base+' fact-checked questions + infinite auto-generated Reasoning + '+LIVE.length+' live GK questions (more as you play).';
+  else note.innerHTML='<span class="live-dot"></span>Ready! '+base+' fact-checked questions + infinite auto-generated Reasoning questions.';
+})();
+</script>
+</body>
+</html>
